@@ -1,0 +1,1284 @@
+
+/* =========================================================
+   01. GLOBAL SETTINGS
+   Fonts, colors and basic page settings
+   ========================================================= */
+
+@font-face {
+    font-family: 'manrope';
+    src: url('../fonts/Manrope-VariableFont_wght.ttf');
+    font-weight: 200 800;
+}
+
+@font-face {
+    font-family: 'dm mono';
+    src: url('../fonts/DMMono-Regular.ttf');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'dm mono';
+    src: url('../fonts/DMMono-Medium.ttf');
+    font-weight: 500;
+}
+
+:root {
+    --background: #1c1c1c;
+    --panel: #242424;
+    --panel-2: #2d2d2d;
+    --text: #f1eee9;
+    --muted: #a5a19b;
+    --line: #414141;
+    --accent: #d94a42;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: 'manrope', sans-serif;
+    font-weight: 400;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================================
+   02. HEADER
+   Main website header and logo
+   ========================================================= */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 6vw;
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header {
+    padding: 26px 6%;
+    border-bottom: 1px solid var(--line);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    text-decoration: none;
+    color: var(--text);
+}
+
+.logo h1 {
+    font-size: 28px;
+    margin: 0;
+}
+
+.tagline {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.header-note {
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: .68rem;
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   03. HOME PAGE — HERO
+   Main collage section
+   ========================================================= */
+
+.hero {
+    padding: 20px 2.8vw;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-gallery {
+    width: 100%;
+}
+
+.hero-colloge {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* =========================================================
+   04. HOME PAGE — SHARED SECTION SETTINGS
+   Genres, Artists, Albums and Reviews sections
+   ========================================================= */
+
+.genres,
+.artists,
+.albums,
+.reviews {
+    width: 100%;
+    padding: 48px 2.8vw 68px;
+    border-bottom: 1px solid var(--line);
+}
+
+/* Shared heading layout for all home-page sections. */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: 3rem;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    margin: 0;
+}
+
+/* Shared VIEW ALL link. */
+
+.view-all {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+}
+
+.view-all:hover {
+    color: var(--text);
+}
+
+
+/* =========================================================
+   05. HOME PAGE — GENRES PREVIEW
+   Genre preview cards on the homepage
+   ========================================================= */
+
+.genre-list {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Keep genre links left-to-right. */
+
+.genre-list a {
+    direction: ltr;
+}
+
+/* Individual genre preview card. */
+
+.genre-card {
+    min-height: 135px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+
+    border: 1px solid var(--line);
+    background-color: var(--panel);
+
+    border-radius: 5px;
+}
+
+.genre-card:hover {
+    background-color: var(--panel-2);
+}
+
+/* Genre card metadata. */
+
+.genre-card span,
+.genre-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+}
+
+.genre-card h3 {
+    font-size: 1.35rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.genre-card p {
+    margin: 0;
+    max-width: 90%;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   06. HOME PAGE — ARTISTS PREVIEW
+   Artist preview cards and their images
+   ========================================================= */
+
+/* Two-column layout for the artist preview cards. */
+
+.artist-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 0;
+}
+
+/* Keep the original artist card size and appearance. */
+
+.artists .artist-card {
+    min-height: 130px;
+    display: flex;
+    background-color: var(--panel);
+    transition: background-color 0.3s ease;
+    margin: 0 8px;
+    border-radius: 5px;
+}
+
+.artists .artist-card:hover {
+    background-color: var(--panel-2);
+}
+
+/* Reserve a fixed area for the artist image. */
+
+.artists .artist-image {
+    width: 113px;
+    min-width: 113px;
+    flex: 0 0 113px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    background: none;
+}
+
+/* Display the entire artist image without cropping. */
+
+.artists .artist-image img {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 144px;
+
+    object-fit: contain;
+
+    border-radius: 5px;
+}
+
+/* Artist information beside the image. */
+
+.artists .artist-info {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Artist number and metadata. */
+
+.artist-info span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+}
+
+.artists .artist-info h3 {
+    font-size: 1.25rem;
+    margin: 12px 0 18px;
+}
+
+.artists .artist-info p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+
+/* =========================================================
+   07. HOME PAGE — ALBUMS PREVIEW
+   Album preview grid and cards
+   ========================================================= */
+
+.album-list {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Keep album links left-to-right. */
+
+.album-list a {
+    direction: ltr;
+}
+
+/* Album preview card. */
+
+.albums .album-card {
+    display: block;
+    padding: 12px;
+    background-color: var(--panel);
+    transition: background-color 0.3s ease;
+
+    border-radius: 5px;
+}
+
+.albums .album-card:hover {
+    background-color: var(--panel-2);
+}
+
+/* Album cover placeholder. */
+
+.albums .album-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    padding: 18px;
+
+    display: flex;
+    align-items: flex-end;
+
+    background-color: var(--panel-2);
+    border-radius: 5px;
+}
+
+.albums .album-cover:has(> img) {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    align-items: center;
+}
+
+.albums .album-cover > img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.albums .album-cover h3 {
+    font-size: 1.7rem;
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+    margin: 0;
+}
+
+/* Album information. */
+
+.albums .album-info {
+    padding: 14px 8px 4px;
+}
+
+.albums .album-info h3 {
+    font-size: 1rem;
+    margin: 0 0 5px;
+}
+
+.albums .album-info p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 0;
+    font-family: 'DM Mono', monospace;
+}
+
+
+/* =========================================================
+   08. HOME PAGE — REVIEWS PREVIEW
+   Review preview cards on the homepage
+   ========================================================= */
+
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* General review card layout. */
+
+.review-card {
+    width: 100%;
+    padding: 28px;
+
+    border-left: 2px solid var(--accent);
+    background-color: var(--panel);
+
+    border-radius: 5px;
+}
+
+.review-card h3 {
+    font-size: 1.15rem;
+    margin: 22px 0;
+}
+
+.review-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin: 0 0 22px;
+}
+
+/* Review link. */
+
+.review-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+}
+
+.review-link:hover {
+    color: var(--text);
+}
+
+
+/* =========================================================
+   09. GENRES DIRECTORY PAGE
+   Full genres list and page heading
+   ========================================================= */
+
+/* Genres page heading container. */
+
+.genres-heading {
+    width: 64.8%;
+    max-width: 1400px;
+    margin: 60px auto 0;
+    padding: 0 0 52px;
+}
+
+/* Small heading label. */
+
+.genres-heading span {
+    display: block;
+    margin: 0;
+
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+}
+
+/* Main Genres title. */
+
+.genres-heading h2 {
+    margin: 14px 0;
+    color: var(--text);
+
+    font-size: clamp(4.5rem, 7.2vw, 6.8rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.085em;
+}
+
+.genres-heading h2::after {
+    content: ".";
+    color: var(--accent);
+}
+
+/* Genres introduction. */
+
+.genres-heading p {
+    max-width: 560px;
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.9;
+}
+
+/* Full genres list. */
+
+.genres-page-list {
+    display: flex;
+    flex-direction: column;
+
+    width: 64.8%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0;
+
+    gap: 0;
+    border-top: 1px solid var(--line);
+}
+
+/* Individual genre row. */
+
+.genres-page-list .genre-card {
+    display: grid;
+
+    grid-template-columns: 70px minmax(0, 1fr) 20px;
+    grid-template-rows: auto auto;
+
+    grid-template-areas:
+        "number title arrow"
+        ". description .";
+
+    align-items: center;
+
+    width: 100%;
+    min-height: 86px;
+    padding: 12px 0;
+
+    gap: 3px 16px;
+
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+
+    background: transparent;
+    text-decoration: none;
+}
+
+.genres-page-list .genre-card:hover {
+    background: transparent;
+}
+
+/* Genre number. */
+
+.genres-page-list .genre-card .genre-count {
+    grid-area: number;
+    align-self: center;
+
+    display: block;
+    margin: 0;
+
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    line-height: 1;
+}
+
+/* Genre name. */
+
+.genres-page-list .genre-card h3 {
+    grid-area: title;
+    align-self: end;
+
+    margin: 0;
+    color: var(--text);
+
+    font-size: 1.15rem;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+/* Genre description. */
+
+.genres-page-list .genre-card p {
+    grid-area: description;
+
+    max-width: none;
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* Arrow at the end of each genre row. */
+
+.genres-page-list .genre-card::after {
+    content: "↗";
+    grid-area: arrow;
+
+    justify-self: end;
+    align-self: center;
+
+    color: var(--accent);
+    font-size: 0.95rem;
+
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.genres-page-list .genre-card:hover::after {
+    transform: translate(2px, -2px);
+    color: var(--text);
+}
+
+
+/* =========================================================
+   10. ARTISTS DIRECTORY PAGE
+   Full artist list and artist page heading
+   ========================================================= */
+
+/* Artists page content width. */
+
+.artists-page {
+    width: 64.8%;
+    max-width: 1400px;
+    margin: 64px auto 94px;
+}
+
+/* Artists page heading. */
+
+.artists-heading {
+    margin-bottom: 30px;
+    padding: 0.5vw;
+}
+
+.artists-heading span,
+.artist-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+.artists-heading h2 {
+    font-size: 6rem;
+    line-height: 1;
+    letter-spacing: -0.07em;
+    margin: 14px 0;
+}
+
+.artists-heading h2::after {
+    content: ".";
+    color: var(--accent);
+}
+
+.artists-heading p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0 0 22px;
+}
+
+/* Two-column artist directory grid. */
+
+.artists-page-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
+}
+
+/* Artist directory card. */
+
+.artists-page-list .artist-card {
+    min-height: 115px;
+    padding: 0;
+
+    border: none;
+    background-color: var(--panel);
+
+    display: grid;
+    grid-template-columns: 113px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    border-radius: 10px;
+}
+
+/* Fixed-size artist image area for the directory cards. */
+
+.artists-page-list .artist-directory-image {
+    width: 113px;
+    min-width: 113px;
+    height: 115px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    background-color: var(--panel-2);
+}
+
+/* Keep every artist image inside the existing image area without cropping. */
+
+.artists-page-list .artist-directory-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    max-height: 115px;
+    border-radius: 10px;
+}
+
+/* Artist text in the directory. */
+
+.artists-page-list .artist-text {
+    padding: 12px 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.artists-page-list .artist-text h3 {
+    font-size: 1.1rem;
+    margin: 12px 0 8px;
+}
+
+.artists-page-list .artist-text p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+}
+
+
+/* =========================================================
+   11. ALBUMS DIRECTORY PAGE
+   Full album list and page heading
+   ========================================================= */
+
+/* Albums page content width. */
+
+.albums-page {
+    width: 64.8%;
+    max-width: 1400px;
+    margin: 60px auto 94px;
+}
+
+/* Albums page title. */
+
+.albums-page > h2 {
+    font-size: 6rem;
+    line-height: 1;
+    letter-spacing: -0.07em;
+    margin: 0 0 18px;
+}
+
+.albums-page > h2::after {
+    content: ".";
+    color: var(--accent);
+}
+
+/* Albums page introduction. */
+
+.albums-page .page-description {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    max-width: 100%;
+
+    margin: 0 0 52px;
+    padding-bottom: 52px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+/* Three-column album directory grid. */
+
+.albums-page .album-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+
+    width: 100%;
+    margin: 0;
+}
+
+/* Album directory card. */
+
+.albums-page .album-card {
+    padding: 12px;
+    min-width: 0;
+    background-color: var(--panel);
+
+    border-radius: 5px;
+}
+
+/* Arrange album information vertically. */
+
+.albums-page .album-card > a {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Album cover image. */
+
+.albums-page .album-card img {
+    order: 1;
+
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+
+    border-radius: 5px;
+}
+
+/* Album title. */
+
+.albums-page .album-card > a h3 {
+    order: 2;
+
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Album artist and release year. */
+
+.album-artist,
+.album-year {
+    font-family: 'DM Mono', monospace;
+    font-weight: 400;
+}
+
+.albums-page .album-artist,
+.albums-page .album-year {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin: 5px 0 0;
+}
+
+/* Hide descriptions in the album directory. */
+
+.albums-page .album-description {
+    display: none;
+}
+
+/* Album card hover effect. */
+
+.albums-page .album-card:hover {
+    background-color: var(--panel-2);
+}
+
+
+/* =========================================================
+   12. REVIEWS DIRECTORY PAGE
+   Review cards, heading and pagination
+   ========================================================= */
+
+/* Reviews page content width. */
+
+.reviews-page {
+    width: 64.8%;
+    max-width: 1400px;
+    margin: 64px auto 94px;
+}
+
+/* Reviews heading. */
+
+.reviews-heading {
+    margin-bottom: 30px;
+    padding: 0 0 42px;
+    border-bottom: 1px solid var(--line);
+}
+
+/* Small heading label. */
+
+.reviews-heading .eyebrow {
+    margin: 0;
+
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+}
+
+/* Main Reviews title. */
+
+.reviews-heading h2 {
+    margin: 14px 0;
+
+    color: var(--text);
+    font-size: clamp(4.5rem, 7.2vw, 6.8rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.085em;
+}
+
+.reviews-heading h2::after {
+    content: ".";
+    color: var(--accent);
+}
+
+/* Reviews introduction. */
+
+.reviews-heading .page-description {
+    max-width: 560px;
+    margin: 0 0 22px;
+
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.9;
+}
+
+/* Total review count. */
+
+.reviews-heading .reviews-count {
+    margin: 0;
+
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+}
+
+/* Vertical review list. */
+
+.reviews-page .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+/* Individual review card. */
+
+.reviews-page .review-card {
+    width: 100%;
+    min-width: 0;
+    padding: 28px;
+
+    border: 0;
+    border-left: 2px solid var(--accent);
+    background-color: var(--panel);
+}
+
+/* Review number. */
+
+.reviews-page .review-card .review-number {
+    margin: 0;
+
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+}
+
+/* Album title inside a review card. */
+
+.reviews-page .review-card h3 {
+    margin: 18px 0 6px;
+
+    color: var(--text);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Artist name below the album title. */
+
+.reviews-page .review-card .review-artist {
+    margin: 0 0 16px;
+
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+/* Short review description. */
+
+.reviews-page .review-card .review-description {
+    max-width: 760px;
+    margin: 0 0 20px;
+
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* OPEN ALBUM link. */
+
+.reviews-page .review-card .review-link {
+    display: inline-block;
+
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+}
+
+.reviews-page .review-card .review-link:hover {
+    color: var(--text);
+}
+
+/* Review pagination. */
+
+.reviews-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 22px;
+    margin-top: 52px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--line);
+}
+
+/* Pagination numbers. */
+
+.reviews-pagination a,
+.reviews-pagination .current-page {
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+}
+
+/* Active page number. */
+
+.reviews-pagination .current-page {
+    color: var(--accent);
+}
+
+.reviews-pagination a:hover {
+    color: var(--text);
+}
+
+
+/* =========================================================
+   13. FOOTER
+   Shared website footer
+   ========================================================= */
+
+footer {
+    padding: 12px 0;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+    font-size: 12px;
+    color: #777777;
+}
+
+
+/* =========================================================
+   14. RESPONSIVE SETTINGS
+   Adjust layouts for smaller screens
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    /* Home page grids. */
+
+    .genre-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .album-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .artist-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* Full artists and albums directory grids. */
+
+    .artists-page-list {
+        grid-template-columns: 1fr;
+    }
+
+    .albums-page .album-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Full directory page widths. */
+
+    .genres-heading,
+    .genres-page-list,
+    .artists-page,
+    .albums-page,
+    .reviews-page {
+        width: 82%;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    /* Home page sections. */
+
+    .genres,
+    .artists,
+    .albums,
+    .reviews {
+        padding: 38px 5vw 52px;
+    }
+
+    .section-heading h2 {
+        font-size: 2.2rem;
+    }
+
+    .section-heading {
+        margin-bottom: 22px;
+    }
+
+    .genre-list,
+    .album-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* Artist preview cards. */
+
+    .artists .artist-card {
+        min-height: 140px;
+    }
+
+    .artists .artist-image {
+        width: 100px;
+        min-width: 100px;
+        flex-basis: 100px;
+    }
+
+    .artists .artist-image img {
+        max-height: 120px;
+    }
+
+    .artists .artist-info {
+        padding: 16px;
+    }
+
+    .artists .artist-info h3 {
+        margin: 12px 0;
+        font-size: 1.05rem;
+    }
+
+    /* Genres page. */
+
+    .genres-heading,
+    .genres-page-list {
+        width: calc(100% - 36px);
+    }
+
+    .genres-heading {
+        margin-top: 42px;
+        margin-bottom: 24px;
+        padding-bottom: 34px;
+    }
+
+    .genres-heading h2 {
+        font-size: clamp(3.5rem, 16vw, 5rem);
+    }
+
+    .genres-heading p {
+        font-size: 0.82rem;
+    }
+
+    .genres-page-list .genre-card {
+        grid-template-columns: 38px minmax(0, 1fr) 18px;
+        padding: 17px 0;
+        gap: 3px 10px;
+    }
+
+    .genres-page-list .genre-card h3 {
+        font-size: 1rem;
+    }
+
+    .genres-page-list .genre-card p {
+        font-size: 0.75rem;
+    }
+
+    /* Artists directory page. */
+
+    .artists-page {
+        width: calc(100% - 36px);
+        margin: 42px auto 64px;
+    }
+
+    .artists-heading h2 {
+        font-size: clamp(3.5rem, 16vw, 5rem);
+    }
+
+    /* Albums directory page. */
+
+    .albums-page {
+        width: calc(100% - 36px);
+        margin: 42px auto 64px;
+    }
+
+    .albums-page > h2 {
+        font-size: clamp(3.5rem, 16vw, 5rem);
+    }
+
+    .albums-page .page-description {
+        margin-bottom: 34px;
+        padding-bottom: 34px;
+    }
+
+    .albums-page .album-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reviews directory page. */
+
+    .reviews-page {
+        width: calc(100% - 36px);
+        margin: 42px auto 64px;
+    }
+
+    .reviews-heading {
+        padding-bottom: 34px;
+    }
+
+    .reviews-heading h2 {
+        font-size: clamp(3.5rem, 16vw, 5rem);
+    }
+
+    .reviews-heading .page-description {
+        font-size: 0.82rem;
+    }
+
+    .reviews-page .review-card {
+        padding: 22px;
+    }
+
+    .reviews-pagination {
+        gap: 15px;
+    }
+}

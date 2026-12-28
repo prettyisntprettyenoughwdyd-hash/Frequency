@@ -1,0 +1,300 @@
+
+/* =========================================================
+   ALBUM DETAIL PAGE
+   Reusable layout for individual album pages
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   01. PAGE BASE
+   --------------------------------------------------------- */
+
+.album-detail-body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ---------------------------------------------------------
+   02. HEADER
+   --------------------------------------------------------- */
+
+.album-header {
+    width: 100%;
+    padding: 26px 6%;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.album-logo {
+    color: var(--text);
+    font-size: 28px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.header-caption {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.header-caption span {
+    color: var(--accent);
+}
+
+/* ---------------------------------------------------------
+   03. MAIN CONTENT
+   --------------------------------------------------------- */
+
+.album-detail-page {
+    width: 64.8%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 22px 0 96px;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+
+/* Back to albums link */
+
+.back-to-albums {
+    display: inline-block;
+    margin-bottom: 82px;
+
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.back-to-albums:hover {
+    color: var(--text);
+}
+
+
+/* ---------------------------------------------------------
+   04. ALBUM LAYOUT
+   --------------------------------------------------------- */
+
+.album-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 388px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(40px, 6vw, 100px);
+}
+
+
+/* ---------------------------------------------------------
+   05. ALBUM COVER
+   --------------------------------------------------------- */
+
+.album-detail-page .album-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: var(--panel);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.album-detail-page .album-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* ---------------------------------------------------------
+   06. ALBUM INFORMATION
+   --------------------------------------------------------- */
+
+.album-information {
+    min-width: 0;
+}
+
+.album-category {
+    display: block;
+    margin-bottom: 14px;
+
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.album-information h1 {
+    margin: 0 0 18px;
+
+    font-size: clamp(3.5rem, 5.2vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.075em;
+}
+
+.album-description {
+    max-width: 600px;
+    margin: 0 0 20px;
+
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+
+/* Artist profile link */
+
+.album-artist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+}
+
+.album-artist span {
+    color: var(--muted);
+}
+
+.album-artist a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.album-artist a:hover {
+    color: var(--text);
+}
+
+
+/* ---------------------------------------------------------
+   07. TRACKLIST
+   --------------------------------------------------------- */
+
+.tracklist {
+    margin-top: 26px;
+}
+
+.tracklist-heading {
+    padding: 16px 0 13px;
+    border-top: 1px solid var(--line);
+
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.track-row {
+    min-height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    border-bottom: 1px solid var(--line);
+
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+}
+
+.track-row span:last-child {
+    flex-shrink: 0;
+    color: var(--muted);
+    text-align: right;
+}
+
+
+/* ---------------------------------------------------------
+   08. FOOTER
+   --------------------------------------------------------- */
+
+.album-footer {
+    min-height: 70px;
+    padding: 0 6vw;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    border-top: 1px solid var(--line);
+
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+
+/* ---------------------------------------------------------
+   09. RESPONSIVE LAYOUT
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+
+    .album-detail-page {
+        width: 82%;
+    }
+
+    .album-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 42px;
+    }
+
+    .album-detail-page .album-cover {
+        max-width: 420px;
+    }
+
+    .back-to-albums {
+        margin-bottom: 48px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .album-header {
+        padding: 0 22px;
+    }
+
+    .header-caption {
+        font-size: 0.5rem;
+    }
+
+    .album-detail-page {
+        width: calc(100% - 44px);
+        padding-top: 22px;
+    }
+
+    .album-information h1 {
+        font-size: 3.8rem;
+    }
+
+    .album-footer {
+        padding: 20px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}

@@ -1,0 +1,303 @@
+/* =========================
+   MAIN PAGE
+   عرض و فاصله کلی صفحه
+========================= */
+
+.artist-page {
+    width: 64.8%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* =========================
+   BACK TO ARTISTS
+   لینک بازگشت به فهرست هنرمندان
+========================= */
+
+.artist-back {
+    padding-top: 24px;
+}
+
+.artist-back a {
+    color: var(--accent);
+    text-decoration: none;
+
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .1em;
+
+    transition: opacity .25s ease;
+}
+
+.artist-back a:hover {
+    opacity: .65;
+}
+
+
+/* =========================
+   ARTIST PROFILE
+   چیدمان تصویر و اطلاعات هنرمند
+========================= */
+
+.artist-profile {
+    display: grid;
+    grid-template-columns: 1fr 1.65fr;
+    align-items: center;
+    gap: 9%;
+
+    padding: 84px 0 50px;
+}
+
+
+/* تصویر هنرمند */
+
+.artist-profile-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+
+    background: var(--panel);
+}
+
+.artist-profile-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: cover;
+}
+
+
+/* اطلاعات هنرمند */
+
+.artist-profile-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* شماره پروفایل */
+
+.artist-number {
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .12em;
+    color: var(--muted);
+
+    margin: 0 0 15px;
+}
+
+
+/* نام هنرمند */
+
+.artist-profile-info h2 {
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    font-weight: 700;
+    line-height: .95;
+    letter-spacing: -.065em;
+    color: var(--text);
+
+    margin: 0 0 22px;
+}
+
+
+/* بیوگرافی */
+
+.artist-bio {
+    max-width: 510px;
+
+    font-size: .88rem;
+    line-height: 1.8;
+
+    color: var(--muted);
+
+    margin-bottom: 20px;
+}
+
+
+/* ژانرهای هنرمند */
+
+.artist-genres {
+    font-family: 'DM Mono', monospace;
+    font-size: .66rem;
+    letter-spacing: .1em;
+
+    color: var(--muted);
+}
+
+
+/* =========================
+   DISCOGRAPHY
+   بخش آلبوم‌های هنرمند
+========================= */
+
+.artist-discography {
+    border-top: 1px solid var(--line);
+
+    padding: 38px 0 94px;
+}
+
+
+/* عنوان Discography */
+
+.discography-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+}
+
+.discography-heading h3 {
+    font-size: 2.8rem;
+    font-weight: 650;
+
+    letter-spacing: -.055em;
+
+    color: var(--text);
+}
+
+.discography-heading p {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem;
+    letter-spacing: .12em;
+
+    color: var(--muted);
+}
+
+
+/* چیدمان کارت‌های آلبوم */
+
+.discography-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* کارت آلبوم */
+
+.album-card {
+    display: block;
+
+    padding: 10px;
+
+    background: var(--panel);
+    border: 1px solid transparent;
+
+    color: var(--text);
+    text-decoration: none;
+
+    transition:
+        border-color .25s ease,
+        background-color .25s ease;
+}
+
+.album-card:hover {
+    border-color: var(--line);
+    background-color: var(--panel-2);
+}
+
+
+/* تصویر کاور آلبوم */
+
+.album-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+    background: var(--panel-2);
+
+    margin-bottom: 14px;
+}
+
+.album-cover img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: cover;
+
+    transition: transform .4s ease;
+}
+
+.album-card:hover .album-cover img {
+    transform: scale(1.025);
+}
+
+
+/* نام آلبوم */
+
+.album-card h4 {
+    font-size: .9rem;
+    font-weight: 650;
+
+    margin-bottom: 7px;
+}
+
+
+/* نام هنرمند و سال انتشار */
+
+.album-card p {
+    font-family: 'DM Mono', monospace;
+    font-size: .62rem;
+    letter-spacing: .04em;
+
+    color: var(--muted);
+}
+
+
+/* =========================
+   RESPONSIVE
+   تنظیمات صفحه‌های کوچک
+========================= */
+
+@media (max-width: 900px) {
+
+    .artist-page {
+        width: 82%;
+    }
+
+    .artist-profile {
+        gap: 6%;
+    }
+
+    .discography-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .artist-page {
+        width: 88%;
+    }
+
+    .artist-profile {
+        grid-template-columns: 1fr;
+        gap: 30px;
+
+        padding-top: 55px;
+    }
+
+    .artist-profile-image {
+        max-width: 360px;
+    }
+
+    .artist-profile-info h2 {
+        font-size: 3.5rem;
+    }
+
+    .discography-heading h3 {
+        font-size: 2rem;
+    }
+
+    .discography-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
